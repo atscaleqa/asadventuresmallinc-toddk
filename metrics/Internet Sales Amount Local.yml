@@ -1,0 +1,9 @@
+unique_name: Internet Sales Amount Local
+object_type: metric
+label: Internet Sales Amount Local
+description: URDH = Repeated Values
+calculation_method: sum
+format: "#,##0.00"
+unrelated_dimensions_handling: repeat
+dataset: Internet Sales.dataset
+column: salesamount_1

@@ -1,0 +1,23 @@
+unique_name: Finance Facts.dataset
+object_type: dataset
+label: Finance Facts
+connection_id: con1.connection
+table: factfinance
+
+columns:
+  - name: accountkey
+    data_type: int
+  - name: amount
+    data_type: double
+  - name: date
+    data_type: string
+  - name: datekey
+    data_type: int
+  - name: departmentgroupkey
+    data_type: int
+  - name: financekey
+    data_type: int
+  - name: organizationkey
+    data_type: int
+  - name: scenariokey
+    data_type: int

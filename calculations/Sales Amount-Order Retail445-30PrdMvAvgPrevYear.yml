@@ -1,0 +1,6 @@
+unique_name: Sales Amount-Order Retail445-30PrdMvAvgPrevYear
+object_type: metric_calc
+label: Sales Amount-Order Retail445-30PrdMvAvgPrevYear
+expression: "Avg(\n    ParallelPeriod([DateCustom].[StandardMonth].[Year], 1, [DateCustom].[StandardMonth].CurrentMember).Lag(1):\
+  \ \n    ParallelPeriod([DateCustom].[StandardMonth].[Year], 1, [DateCustom].[StandardMonth].CurrentMember),\
+  \ \n    [Measures].[Internet Order Count]\n)"

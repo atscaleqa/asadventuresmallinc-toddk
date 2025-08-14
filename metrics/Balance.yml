@@ -1,0 +1,11 @@
+unique_name: Balance
+object_type: metric
+label: Balance
+calculation_method: sum
+unrelated_dimensions_handling: repeat
+semi_additive:
+  position: last
+  relationships:
+    - Finance_Facts.dataset_DateCustom
+dataset: Finance Facts.dataset
+column: amount

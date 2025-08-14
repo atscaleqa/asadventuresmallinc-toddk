@@ -1,0 +1,31 @@
+unique_name: Sales Reason
+object_type: dimension
+label: Sales Reason
+type: standard
+
+hierarchies:
+
+  - unique_name: Sales Reasons
+    label: Sales Reasons
+
+    levels:
+
+      - unique_name: Sales Reason Reason Type
+
+      - unique_name: Dim Sales Reason
+
+level_attributes:
+
+  - unique_name: Dim Sales Reason
+    label: Sales Reason
+    dataset: Sales Reason.dataset
+    key_columns:
+      - salesreasonkey
+    name_column: salesreasonname
+
+  - unique_name: Sales Reason Reason Type
+    label: Sales Reason Type
+    dataset: Sales Reason.dataset
+    key_columns:
+      - salesreasonreasontype
+    name_column: salesreasonreasontype

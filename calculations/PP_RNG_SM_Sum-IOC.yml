@@ -1,0 +1,12 @@
+unique_name: PP_RNG_SM_Sum-IOC
+object_type: metric_calc
+label: PP_RNG_SM_Sum-IOC
+expression: |-
+  Sum(
+      ParallelPeriod(
+        [DateCustom].[StandardMonth].[Year], 1,
+        [DateCustom].[StandardMonth].CurrentMember
+      ) :
+      [DateCustom].[StandardMonth].[Year].&[2007-01-01T00:00:00],
+      [Measures].[Internet Order Count]
+    )

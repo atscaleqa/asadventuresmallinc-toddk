@@ -1,0 +1,254 @@
+unique_name: Product.dataset
+object_type: dataset
+label: Product
+connection_id: con1.connection
+table: dimproduct
+
+columns:
+  - name: arabicdescription
+    data_type: string
+  - name: chinesedescription
+    data_type: string
+  - name: class
+    data_type: string
+  - name: classdesc
+    data_type: string
+    sql: "CASE WHEN class IS NULL THEN 'Not Applicable' WHEN Class = 'H' THEN  'High'\
+      \ WHEN Class = 'M' THEN 'Medium' WHEN Class = 'L' THEN 'Low' END\n          "
+    dialects:
+      - dialect: Snowflake
+        sql: CASE WHEN "class" IS NULL THEN 'Not Applicable' WHEN "class" = 'H' THEN  'High'
+          WHEN "class" = 'M' THEN 'Medium' WHEN "class" = 'L' THEN 'Low' END
+      - dialect: MSSQL
+        sql: "CASE WHEN class IS NULL THEN 'Not Applicable' WHEN class = 'H' THEN\
+          \  'High' WHEN class = 'M' THEN 'Medium' WHEN class = 'L' THEN 'Low' END\n\
+          \          "
+      - dialect: Iris
+        sql: 'SELECT CASE WHEN class IS NULL THEN ''Not Applicable'' WHEN class =
+          ''H'' THEN  ''High'' WHEN class = ''M'' THEN ''Medium'' WHEN class = ''L''
+          THEN ''Low'' END FROM adventureworks2012.dimproduct '
+  - name: classNoNull
+    data_type: string
+    sql: CASE WHEN class IS NULL THEN 'NA' ELSE class END
+    dialects:
+      - dialect: Snowflake
+        sql: CASE WHEN "class" IS NULL THEN 'NA' ELSE "class" END
+      - dialect: MSSQL
+        sql: CASE WHEN class IS NULL THEN 'NA' ELSE class END
+      - dialect: Iris
+        sql: CASE WHEN class IS NULL THEN 'NA' ELSE class END
+  - name: color
+    data_type: string
+  - name: daystomanufacture
+    data_type: long
+  - name: dealerprice
+    data_type: double
+  - name: enddate
+    data_type: datetime
+  - name: enddateNoNull
+    data_type: datetime
+    sql: CASE WHEN enddate IS NULL THEN cast("1970-01-01 00:00:00" as timestamp) ELSE
+      enddate END
+    dialects:
+      - dialect: BigQuery
+        sql: CASE WHEN enddate IS NULL THEN TIMESTAMP("1970-01-01 00:00:00") ELSE
+          enddate END
+      - dialect: Snowflake
+        sql: CASE WHEN "enddate" IS NULL THEN TO_TIMESTAMP('1970-01-01 00:00:00')
+          ELSE "enddate" END
+      - dialect: MSSQL
+        sql: CASE WHEN enddate IS NULL THEN cast('1970-01-01 00:00:00' as datetime2)
+          ELSE enddate END
+      - dialect: Iris
+        sql: "CASE WHEN enddate IS NULL THEN TO_TIMESTAMP('01 January 1970','DD MONTH\
+          \ RRRR') ELSE enddate END"
+  - name: englishdescription
+    data_type: string
+  - name: englishproductname
+    data_type: string
+  - name: finishedgoodsflag
+    data_type: boolean
+  - name: frenchdescription
+    data_type: string
+  - name: frenchproductname
+    data_type: string
+  - name: germandescription
+    data_type: string
+  - name: hebrewdescription
+    data_type: string
+  - name: japanesedescription
+    data_type: string
+  - name: largephoto
+    data_type: string
+  - name: listprice
+    data_type: double
+  - name: listPriceNoNull
+    data_type: double
+    sql: CASE WHEN listprice IS NULL THEN 0 ELSE listprice END
+    dialects:
+      - dialect: Snowflake
+        sql: CASE WHEN "listprice" IS NULL THEN 0 ELSE "listprice" END
+      - dialect: MSSQL
+        sql: CASE WHEN listprice IS NULL THEN 0 ELSE listprice END
+      - dialect: Iris
+        sql: CASE WHEN listprice IS NULL THEN 0 ELSE listprice END
+  - name: modelname
+    data_type: string
+  - name: modelnameassembly
+    data_type: string
+    sql: CASE WHEN (modelname IS NULL or trim(modelname) = "") THEN 'Assembly Components'
+      ELSE modelname END
+    dialects:
+      - dialect: Snowflake
+        sql: CASE WHEN ("modelname" IS NULL or trim("modelname") = '') THEN 'Assembly
+          Components' ELSE "modelname" END
+      - dialect: MSSQL
+        sql: CASE WHEN (modelname IS NULL or trim(modelname) = '') THEN 'Assembly
+          Components' ELSE modelname END
+      - dialect: Iris
+        sql: CASE WHEN (modelname IS NULL or trim(modelname) = '') THEN 'Assembly
+          Components' ELSE modelname END
+  - name: productalternatekey
+    data_type: string
+  - name: productkey
+    data_type: long
+  - name: productline
+    data_type: string
+  - name: productlinename
+    data_type: string
+    sql: "CASE trim(productline) WHEN 'M' THEN 'Mountain' WHEN 'R' THEN 'Road' WHEN\
+      \ 'S' THEN 'Accessory' WHEN 'T' THEN 'Touring' ELSE 'Components' END\n     \
+      \     "
+    dialects:
+      - dialect: Snowflake
+        sql: "CASE trim(\"productline\") WHEN 'M' THEN 'Mountain' WHEN 'R' THEN 'Road'\
+          \ WHEN 'S' THEN 'Accessory' WHEN 'T' THEN 'Touring' ELSE 'Components' END\n\
+          \          "
+      - dialect: MSSQL
+        sql: "CASE trim(productline) WHEN 'M' THEN 'Mountain' WHEN 'R' THEN 'Road'\
+          \ WHEN 'S' THEN 'Accessory' WHEN 'T' THEN 'Touring' ELSE 'Components' END\n\
+          \          "
+      - dialect: Iris
+        sql: "CASE trim(productline) WHEN 'M' THEN 'Mountain' WHEN 'R' THEN 'Road'\
+          \ WHEN 'S' THEN 'Accessory' WHEN 'T' THEN 'Touring' ELSE 'Components' END\n\
+          \          "
+  - name: productsubcategorykey
+    data_type: long
+  - name: reorderpoint
+    data_type: long
+  - name: safetystocklevel
+    data_type: long
+  - name: simpleenddate
+    data_type: string
+    sql: "CASE WHEN enddate IS NULL THEN 'Active' ELSE date_format(enddate,'MMMM dd,\
+      \ YYYY') END"
+    dialects:
+      - dialect: BigQuery
+        sql: "CASE WHEN enddate IS NULL THEN 'Active' ELSE FORMAT_TIMESTAMP('%B %d,\
+          \ %Y', enddate)  END"
+      - dialect: Snowflake
+        sql: "CASE WHEN \"enddate\" IS NULL THEN 'Active' ELSE DAY(\"enddate\") ||'\
+          \ '|| MONTH(\"enddate\") || ', ' || YEAR(\"enddate\") END"
+      - dialect: MSSQL
+        sql: "CASE WHEN enddate IS NULL THEN 'Active' ELSE format(enddate,'d M, yyyy')\
+          \ END"
+      - dialect: Iris
+        sql: "CASE WHEN enddate IS NULL THEN 'Active' ELSE DAY(enddate) ||' '|| MONTH(enddate)\
+          \ || ', ' || YEAR(enddate) END"
+  - name: simplestartdate
+    data_type: string
+    sql: "date_format(startdate,'MMMM dd, YYYY')"
+    dialects:
+      - dialect: BigQuery
+        sql: "FORMAT_TIMESTAMP('%B %d, %Y', startdate)"
+      - dialect: Snowflake
+        sql: "DAY(\"startdate\") ||' '|| MONTH(\"startdate\") || ', ' || YEAR(\"startdate\"\
+          )"
+      - dialect: MSSQL
+        sql: "format(startdate,'d M, yyyy')"
+      - dialect: Iris
+        sql: "DAY(startdate) ||' '|| MONTH(startdate) || ', ' || YEAR(startdate)"
+  - name: size
+    data_type: string
+  - name: sizerange
+    data_type: string
+  - name: sizeunitmeasurecode
+    data_type: string
+  - name: spanishproductname
+    data_type: string
+  - name: standardcost
+    data_type: double
+  - name: startdate
+    data_type: datetime
+  - name: status
+    data_type: string
+  - name: statusdesc
+    data_type: string
+    sql: CASE WHEN (status IS NULL or trim(status) = "") THEN 'Historical' ELSE status
+      END
+    dialects:
+      - dialect: Snowflake
+        sql: CASE WHEN ("status" IS NULL or trim("status") = '') THEN 'Historical'
+          ELSE "status" END
+      - dialect: MSSQL
+        sql: CASE WHEN (status IS NULL or trim(status) = '') THEN 'Historical' ELSE
+          status END
+      - dialect: Iris
+        sql: CASE WHEN (status IS NULL or trim(status) = '') THEN 'Historical' ELSE
+          status END
+  - name: statusNoNull
+    data_type: string
+    sql: CASE WHEN status IS NULL THEN 'NA' ELSE status END
+    dialects:
+      - dialect: Snowflake
+        sql: CASE WHEN "status" IS NULL THEN 'NA' ELSE "status" END
+      - dialect: MSSQL
+        sql: CASE WHEN status IS NULL THEN 'NA' ELSE status END
+      - dialect: Iris
+        sql: CASE WHEN status IS NULL THEN 'NA' ELSE status END
+  - name: style
+    data_type: string
+  - name: styledesc
+    data_type: string
+    sql: "CASE WHEN style IS NULL THEN 'Not Applicable'  WHEN Style = 'U' THEN 'Unisex'\
+      \ WHEN Style = 'M' THEN 'Mens' WHEN Style = 'W' THEN 'Womens' END\n        \
+      \  "
+    dialects:
+      - dialect: Snowflake
+        sql: |
+          CASE WHEN "style" IS NULL THEN 'Not Applicable'  WHEN "style" = 'U' THEN 'Unisex' WHEN "style" = 'M' THEN 'Mens' WHEN "style" = 'W' THEN 'Womens' END
+      - dialect: MSSQL
+        sql: "CASE WHEN style IS NULL THEN 'Not Applicable'  WHEN style = 'U' THEN\
+          \ 'Unisex' WHEN style = 'M' THEN 'Mens' WHEN style = 'W' THEN 'Womens' END\n\
+          \          "
+      - dialect: Iris
+        sql: |
+          CASE WHEN style IS NULL THEN 'Not Applicable'  WHEN style = 'U' THEN 'Unisex' WHEN style = 'M' THEN 'Mens' WHEN style = 'W' THEN 'Womens' END
+  - name: styleNoNull
+    data_type: string
+    sql: CASE WHEN style IS NULL THEN 'NA' ELSE style END
+    dialects:
+      - dialect: Snowflake
+        sql: CASE WHEN "style" IS NULL THEN 'NA' ELSE "style" END
+      - dialect: MSSQL
+        sql: CASE WHEN style IS NULL THEN 'NA' ELSE style END
+      - dialect: Iris
+        sql: CASE WHEN style IS NULL THEN 'NA' ELSE style END
+  - name: thaidescription
+    data_type: string
+  - name: turkishdescription
+    data_type: string
+  - name: weight
+    data_type: double
+  - name: weightNoNull
+    data_type: double
+    sql: CASE WHEN weight IS NULL THEN 0 ELSE weight END
+    dialects:
+      - dialect: Snowflake
+        sql: CASE WHEN "weight" IS NULL THEN 0 ELSE "weight" END
+      - dialect: MSSQL
+        sql: CASE WHEN weight IS NULL THEN 0 ELSE weight END
+      - dialect: Iris
+        sql: CASE WHEN weight IS NULL THEN 0 ELSE weight END
+  - name: weightunitmeasurecode
+    data_type: string

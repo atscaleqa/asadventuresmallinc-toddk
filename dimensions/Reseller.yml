@@ -1,0 +1,248 @@
+unique_name: Reseller
+object_type: dimension
+label: Reseller
+type: standard
+
+hierarchies:
+
+  - unique_name: Reseller Bank
+    label: Reseller Bank
+    folder: Order Data
+
+    levels:
+
+      - unique_name: Bank Name
+
+      - unique_name: Reseller
+
+        secondary_attributes:
+
+          - unique_name: Annual Revenue
+            label: Annual Revenue
+            folder: Sales Data
+            associated_hierarchy: Reseller Bank
+            dataset: Reseller.dataset
+            key_columns:
+              - annualrevenue
+            name_column: annualrevenue
+            sort_column: annualrevenue
+
+          - unique_name: Annual Sales
+            label: Annual Sales
+            folder: Sales Data
+            associated_hierarchy: Reseller Bank
+            dataset: Reseller.dataset
+            key_columns:
+              - annualsales
+            name_column: annualsales
+            sort_column: annualsales
+
+          - unique_name: Bank Name2
+            label: Bank Name2
+            folder: Order Data
+            associated_hierarchy: Reseller Bank
+            dataset: Reseller.dataset
+            key_columns:
+              - bankname
+            name_column: bankname
+            sort_column: bankname
+
+          - unique_name: Business Type2
+            label: Business Type2
+            associated_hierarchy: Reseller Type
+            dataset: Reseller.dataset
+            key_columns:
+              - businesstype
+            name_column: businesstype
+            sort_column: businesstype
+
+          - unique_name: First Order Year
+            label: First Order Year
+            is_hidden: true
+            associated_hierarchy: Reseller Bank
+            dataset: Reseller.dataset
+            key_columns:
+              - firstorderyear
+            name_column: firstorderyeardesc
+            sort_column: firstorderyeardesc
+
+          - unique_name: Geography Key2
+            label: Geography Key2
+            is_hidden: true
+            associated_hierarchy: Reseller Bank
+            dataset: Reseller.dataset
+            key_columns:
+              - geographykey
+            name_column: geographykey
+            sort_column: geographykey
+
+          - unique_name: Last Order Year
+            label: Last Order Year
+            is_hidden: true
+            associated_hierarchy: Reseller Bank
+            dataset: Reseller.dataset
+            key_columns:
+              - lastorderyear
+            name_column: lastorderyeardesc
+            sort_column: lastorderyeardesc
+
+          - unique_name: Min Payment Amount
+            label: Min Payment Amount
+            is_hidden: true
+            associated_hierarchy: Reseller Bank
+            dataset: Reseller.dataset
+            key_columns:
+              - minpaymentamount
+            name_column: minpaymentamountdesc
+            sort_column: minpaymentamount
+
+          - unique_name: Min Payment Type
+            label: Min Payment Type
+            is_hidden: true
+            associated_hierarchy: Reseller Bank
+            dataset: Reseller.dataset
+            key_columns:
+              - minpaymenttype
+            name_column: minpaymenttypedesc
+            sort_column: minpaymenttype
+
+          - unique_name: Number of Employees
+            label: Number of Employees
+            folder: Order Data
+            associated_hierarchy: Reseller Bank
+            dataset: Reseller.dataset
+            key_columns:
+              - numberemployees
+            name_column: numberemployees
+            sort_column: numberemployees
+
+          - unique_name: Order Frequency2
+            label: Order Frequency2
+            folder: Order Data
+            associated_hierarchy: Reseller Order Frequency
+            dataset: Reseller.dataset
+            key_columns:
+              - orderfrequency
+            name_column: orderfrequencydesc
+            sort_column: orderfrequencydesc
+
+          - unique_name: Order Month2
+            label: Order Month2
+            folder: Order Data
+            associated_hierarchy: Reseller Order Month
+            dataset: Reseller.dataset
+            key_columns:
+              - ordermonth
+            name_column: ordermonthdesc
+            sort_column: ordermonthdesc
+
+          - unique_name: Reseller Product Line
+            label: Reseller Product Line
+            folder: Order Data
+            associated_hierarchy: Reseller Bank
+            dataset: Reseller.dataset
+            key_columns:
+              - productline
+            name_column: productline
+            sort_column: productline
+
+          - unique_name: ResellerName
+            label: ResellerName
+            associated_hierarchy: Reseller Type
+            dataset: Reseller.dataset
+            key_columns:
+              - resellerkey
+            name_column: resellername
+            sort_column: resellername
+
+          - unique_name: Year Opened
+            label: Year Opened
+            is_hidden: true
+            associated_hierarchy: Reseller Bank
+            dataset: Reseller.dataset
+            key_columns:
+              - yearopened
+            name_column: yearopened
+            sort_column: yearopened
+
+  - unique_name: Reseller Order Frequency
+    label: Reseller Order Frequency
+    folder: Order Data
+
+    levels:
+
+      - unique_name: Order Frequency
+
+      - unique_name: Reseller
+
+  - unique_name: Reseller Order Month
+    label: Reseller Order Month
+    folder: Order Data
+
+    levels:
+
+      - unique_name: Order Month
+
+      - unique_name: Reseller
+
+  - unique_name: Reseller Type
+    label: Reseller Type
+
+    levels:
+
+      - unique_name: Business Type
+
+      - unique_name: Reseller
+
+level_attributes:
+
+  - unique_name: Bank Name
+    label: Bank Name
+    folder: Order Data
+    dataset: Reseller.dataset
+    key_columns:
+      - bankname
+    name_column: bankname
+
+  - unique_name: Business Type
+    label: Business Type
+    dataset: Reseller.dataset
+    key_columns:
+      - businesstype
+    name_column: businesstype
+
+  - unique_name: Order Frequency
+    label: Order Frequency
+    dataset: Reseller.dataset
+    key_columns:
+      - orderfrequency
+    name_column: orderfrequencydesc
+
+  - unique_name: Order Month
+    label: Order Month
+    dataset: Reseller.dataset
+    key_columns:
+      - ordermonth
+    name_column: ordermonthdesc
+    sort_column: ordermonth
+
+  - unique_name: Reseller
+    label: Reseller
+    dataset: Reseller.dataset
+    key_columns:
+      - resellerkey
+    name_column: resellername
+
+relationships:
+
+  - unique_name: Reseller_Geography
+    from:
+      hierarchy: Reseller Bank
+      level: Reseller
+      dataset: Reseller.dataset
+      join_columns:
+        - geographykey
+    to:
+      dimension: Geography
+      level: Geography Key Level
+    type: embedded

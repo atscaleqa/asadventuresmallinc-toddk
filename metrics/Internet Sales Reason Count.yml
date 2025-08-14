@@ -1,0 +1,7 @@
+unique_name: Internet Sales Reason Count
+object_type: metric
+label: Internet Sales Reason Count
+calculation_method: count non-null
+is_hidden: true
+dataset: InternetSalesReason.dataset
+column: salesorderlinenumber

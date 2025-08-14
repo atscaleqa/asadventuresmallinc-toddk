@@ -1,0 +1,20 @@
+unique_name: InternetSalesReason.dataset
+object_type: dataset
+label: InternetSalesReason
+connection_id: con1.connection
+sql: SELECT * from ASADVSSMALLINC.factinternetsalesreason
+dialects:
+  - dialect: Snowflake
+    sql: SELECT * from "ASADVSSMALLINC"."factinternetsalesreason"
+  - dialect: MSSQL
+    sql: SELECT * from adventureworks2012.factinternetsalesreason
+  - dialect: Iris
+    sql: SELECT * from adventureworks2012.factinternetsalesreason
+
+columns:
+  - name: salesorderlinenumber
+    data_type: long
+  - name: salesordernumber
+    data_type: string
+  - name: salesreasonkey
+    data_type: long
