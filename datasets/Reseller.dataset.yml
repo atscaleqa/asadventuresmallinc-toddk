@@ -27,12 +27,6 @@ columns:
       - dialect: Snowflake
         sql: CASE WHEN NOT "firstorderyear" IS NULL THEN CAST("firstorderyear" AS
           STRING) ELSE 'Never Ordered' END
-      - dialect: MSSQL
-        sql: CASE WHEN NOT firstorderyear IS NULL THEN CAST(firstorderyear AS Varchar)
-          ELSE 'Never Ordered' END
-      - dialect: Iris
-        sql: CASE WHEN NOT firstorderyear IS NULL THEN CAST(firstorderyear AS varchar)
-          ELSE 'Never Ordered' END
   - name: geographykey
     data_type: long
   - name: lastorderyear
@@ -45,12 +39,6 @@ columns:
       - dialect: Snowflake
         sql: CASE WHEN NOT "lastorderyear" IS NULL THEN cast("lastorderyear" as String)
           ELSE 'Never Ordered' END
-      - dialect: MSSQL
-        sql: CASE WHEN NOT lastorderyear IS NULL THEN cast(lastorderyear as Varchar)
-          ELSE 'Never Ordered' END
-      - dialect: Iris
-        sql: CASE WHEN NOT lastorderyear IS NULL THEN cast(lastorderyear as varchar)
-          ELSE 'Never Ordered' END
   - name: minpaymentamount
     data_type: double
   - name: minpaymentamountdesc
@@ -61,12 +49,6 @@ columns:
       - dialect: Snowflake
         sql: CASE WHEN NOT "minpaymentamount" IS NULL THEN CAST("minpaymentamount"
           AS STRING) ELSE 'Not Applicable' END
-      - dialect: MSSQL
-        sql: CASE WHEN NOT minpaymentamount IS NULL THEN CAST(minpaymentamount AS
-          Varchar) ELSE 'Not Applicable' END
-      - dialect: Iris
-        sql: CASE WHEN NOT minpaymentamount IS NULL THEN CAST(minpaymentamount AS
-          varchar) ELSE 'Not Applicable' END
   - name: minpaymenttype
     data_type: long
   - name: minpaymenttypedesc
@@ -80,15 +62,6 @@ columns:
           \ AS STRING) WHEN \"minpaymenttype\" = 2 THEN CAST('Percent' AS STRING)\
           \ WHEN \"minpaymenttype\" = 3 THEN CAST('Amount' AS STRING) ELSE 'Unspecifed'\
           \ END\n          "
-      - dialect: MSSQL
-        sql: "\n            CASE WHEN minpaymenttype = 1 THEN CAST('No Minimum' AS\
-          \ Varchar) WHEN minpaymenttype = 2 THEN CAST('Percent' AS Varchar) WHEN\
-          \ minpaymenttype = 3 THEN CAST('Amount' AS Varchar) ELSE 'Unspecifed' END\n\
-          \          "
-      - dialect: Iris
-        sql: CASE WHEN minpaymenttype = 1 THEN CAST('No Minimum' AS varchar) WHEN
-          minpaymenttype = 2 THEN CAST('Percent' AS varchar) WHEN minpaymenttype =
-          3 THEN CAST('Amount' AS varchar) ELSE 'Unspecifed' END
   - name: numberemployees
     data_type: long
   - name: orderfrequency
@@ -101,12 +74,6 @@ columns:
       - dialect: Snowflake
         sql: CASE WHEN "orderfrequency" = 'A' THEN 'Annual' WHEN "orderfrequency"
           = 'S' THEN 'Bi-Annual' ELSE 'Quarterly' END
-      - dialect: MSSQL
-        sql: CASE WHEN orderfrequency = 'A' THEN 'Annual' WHEN orderfrequency = 'S'
-          THEN 'Bi-Annual' ELSE 'Quarterly' END
-      - dialect: Iris
-        sql: CASE WHEN orderfrequency = 'A' THEN 'Annual' WHEN orderfrequency = 'S'
-          THEN 'Bi-Annual' ELSE 'Quarterly' END
   - name: ordermonth
     data_type: long
   - name: ordermonthdesc
@@ -135,26 +102,6 @@ columns:
           \ = 12 THEN 'December'\n              WHEN \"ordermonth\" IS NULL THEN 'Never\
           \ Ordered'\n              ELSE 'Never Ordered'\n            END\n      \
           \    "
-      - dialect: MSSQL
-        sql: "\n            CASE\n              WHEN ordermonth = 1 THEN 'January'\
-          \ \n              WHEN ordermonth = 2 THEN 'February' \n              WHEN\
-          \ ordermonth = 3 THEN 'March' \n              WHEN ordermonth = 4 THEN 'April'\
-          \ \n              WHEN ordermonth = 5 THEN 'May'\n              WHEN ordermonth\
-          \ = 6 THEN 'June'\n              WHEN ordermonth = 7 THEN 'July'\n     \
-          \         WHEN ordermonth = 8 THEN 'August'\n              WHEN ordermonth\
-          \ = 9 THEN 'September'\n              WHEN ordermonth = 10 THEN 'October'\n\
-          \              WHEN ordermonth = 11 THEN 'November'\n              WHEN\
-          \ ordermonth = 12 THEN 'December'\n              WHEN ordermonth IS NULL\
-          \ THEN 'Never Ordered'\n              ELSE 'Never Ordered'\n           \
-          \ END\n          "
-      - dialect: Iris
-        sql: CASE WHEN ordermonth = 1 THEN 'January' WHEN ordermonth = 2 THEN 'February'
-          WHEN ordermonth = 3 THEN 'March' WHEN ordermonth = 4 THEN 'April' WHEN ordermonth
-          = 5 THEN 'May'WHEN ordermonth = 6 THEN 'June'WHEN ordermonth = 7 THEN 'July'WHEN
-          ordermonth = 8 THEN 'August' WHEN ordermonth = 9 THEN 'September'WHEN ordermonth
-          = 10 THEN 'October'WHEN ordermonth = 11 THEN 'November'WHEN ordermonth =
-          12 THEN 'December'WHEN ordermonth IS NULL THEN 'Never Ordered'ELSE 'Never
-          Ordered' END
   - name: phone
     data_type: string
   - name: productline
