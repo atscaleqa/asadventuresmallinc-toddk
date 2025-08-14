@@ -6,10 +6,6 @@ sql: SELECT * from ASADVSSMALLINC.factinternetsalesreason
 dialects:
   - dialect: Snowflake
     sql: SELECT * from "ASADVSSMALLINC"."factinternetsalesreason"
-  - dialect: MSSQL
-    sql: SELECT * from adventureworks2012.factinternetsalesreason
-  - dialect: Iris
-    sql: SELECT * from adventureworks2012.factinternetsalesreason
 
 columns:
   - name: salesorderlinenumber

@@ -48,25 +48,14 @@ columns:
     dialects:
       - dialect: BigQuery
         sql: CAST(salesamount AS NUMERIC)
-      - dialect: Oracle
-        sql: "CAST(salesamount AS DECIMAL(38,9))"
       - dialect: Snowflake
         sql: "CAST(\"salesamount\" AS DECIMAL(38,9))"
-      - dialect: MSSQL
-        sql: "CAST(salesamount AS DECIMAL(38,9))"
-      - dialect: Iris
-        sql: "CAST(salesamount AS DECIMAL(38,9))"
   - name: salesorderlinename
     data_type: string
     sql: "concat(salesordernumber, \"-\", cast(salesorderlinenumber as string))"
     dialects:
       - dialect: Snowflake
         sql: "concat(\"salesordernumber\", '-', cast(\"salesorderlinenumber\" as string))"
-      - dialect: MSSQL
-        sql: "concat(salesordernumber, '-', cast(salesorderlinenumber as VARCHAR))"
-      - dialect: Iris
-        sql: "{fn Concat( {fn CONCAT(\"salesordernumber\", '-') }, CAST(salesorderlinenumber\
-          \ as varchar))} "
   - name: salesorderlinenumber
     data_type: "decimal(38,0)"
   - name: salesordernumber

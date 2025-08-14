@@ -27,17 +27,6 @@ columns:
           \              WHEN \"commutedistance\" = '2-5 Miles' THEN 3\n         \
           \     WHEN \"commutedistance\" = '5-10 Miles' THEN 4\n              WHEN\
           \ \"commutedistance\" = '10+ Miles' THEN 5\n            END\n          "
-      - dialect: AzureSynapseAnalyticsSql
-        sql: "CASE\n  WHEN commutedistance = '0-1 Miles' THEN 1 \n  WHEN commutedistance\
-          \ = '1-2 Miles' THEN 2\n  WHEN commutedistance = '2-5 Miles' THEN 3\n  WHEN\
-          \ commutedistance = '5-10 Miles' THEN 4\n  WHEN commutedistance = '10+ Miles'\
-          \ THEN 5\nEND"
-      - dialect: MSSQL
-        sql: "\n            CASE\n              WHEN commutedistance = '0-1 Miles'\
-          \ THEN 1 \n              WHEN commutedistance = '1-2 Miles' THEN 2\n   \
-          \           WHEN commutedistance = '2-5 Miles' THEN 3\n              WHEN\
-          \ commutedistance = '5-10 Miles' THEN 4\n              WHEN commutedistance\
-          \ = '10+ Miles' THEN 5\n            END\n          \t\t   "
       - dialect: Iris
         sql: "CASE\n  WHEN commutedistance = '0-1 Miles' THEN 1 \n  WHEN commutedistance\
           \ = '1-2 Miles' THEN 2\n  WHEN commutedistance = '2-5 Miles' THEN 3\n  WHEN\
@@ -72,19 +61,6 @@ columns:
           firstname\", ' ', \"lastname\")\n              ELSE CONCAT(\"firstname\"\
           , ' ', \"middlename\", '.', ' ', \"lastname\")\n            END\n      \
           \    "
-      - dialect: Redshift
-        sql: "\n case  \n when middlename is null then CONCAT(CONCAT(firstname, '\
-          \ '), lastname)\n else CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(firstname, ' '),\
-          \ middlename), '.'), ' '), lastname)\n end \n "
-      - dialect: MSSQL
-        sql: "\n case  \n when middlename is null then CONCAT(CONCAT(firstname, '\
-          \ '), lastname)\n else CONCAT(CONCAT(CONCAT(CONCAT(CONCAT(firstname, ' '),\
-          \ middlename), '.'), ' '), lastname)\n end \n "
-      - dialect: Iris
-        sql: "\n case  \n when middlename is null then {fn CONCAT( {fn CONCAT(firstname,\
-          \ ' ') }, lastname)}\n else {fn CONCAT({ fn CONCAT( { fn CONCAT({ fn CONCAT({\
-          \ fn CONCAT(firstname, ' ')}, middlename)}, '.')}, ' ')}, lastname)}\n end\
-          \ \n "
   - name: gender
     data_type: string
   - name: genderdesc
@@ -93,10 +69,6 @@ columns:
     dialects:
       - dialect: Snowflake
         sql: CASE WHEN "gender" = 'M' THEN 'Male' ELSE 'Female' END
-      - dialect: MSSQL
-        sql: CASE WHEN gender = 'M' THEN 'Male' ELSE 'Female' END
-      - dialect: Iris
-        sql: CASE WHEN gender = 'M' THEN 'Male' ELSE 'Female' END
   - name: geographykey
     data_type: long
   - name: houseownerdesc
@@ -105,10 +77,6 @@ columns:
     dialects:
       - dialect: Snowflake
         sql: CASE WHEN "houseownerflag" = 1 THEN 'Yes' ELSE 'No' END
-      - dialect: MSSQL
-        sql: CASE WHEN houseownerflag = 1 THEN 'Yes' ELSE 'No' END
-      - dialect: Iris
-        sql: CASE WHEN houseownerflag = 1 THEN 'Yes' ELSE 'No' END
   - name: houseownerflag
     data_type: long
   - name: lastname
@@ -121,10 +89,6 @@ columns:
     dialects:
       - dialect: Snowflake
         sql: CASE WHEN "maritalstatus" = 'S' THEN 'Single' ELSE 'Married' END
-      - dialect: MSSQL
-        sql: CASE WHEN maritalstatus = 'S' THEN 'Single' ELSE 'Married' END
-      - dialect: Iris
-        sql: CASE WHEN maritalstatus = 'S' THEN 'Single' ELSE 'Married' END
   - name: middlename
     data_type: string
   - name: namestyle
@@ -143,13 +107,6 @@ columns:
       - dialect: Snowflake
         sql: "DAY(\"datefirstpurchase\") ||' '|| MONTH(\"datefirstpurchase\") || ',\
           \ ' || YEAR(\"datefirstpurchase\")"
-      - dialect: BigQuery
-        sql: "CONCAT(EXTRACT(MONTH FROM datefirstpurchase), ' ', EXTRACT(DAY FROM\
-          \ datefirstpurchase), ', ', EXTRACT(YEAR FROM datefirstpurchase))"
-      - dialect: MSSQL
-        sql: "CONCAT(DAY(datefirstpurchase),' ',MONTH(datefirstpurchase),',',YEAR(datefirstpurchase))"
-      - dialect: Iris
-        sql: "DAY(datefirstpurchase) ||' '|| MONTH(datefirstpurchase) || ', ' || YEAR(datefirstpurchase)"
   - name: spanisheducation
     data_type: string
   - name: spanishoccupation
