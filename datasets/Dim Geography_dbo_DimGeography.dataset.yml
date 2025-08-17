@@ -6,10 +6,6 @@ sql: SELECT * from ASADVSSMALLINC.dimgeography
 dialects:
   - dialect: Snowflake
     sql: SELECT * from "ASADVSSMALLINC"."dimgeography"
-  - dialect: MSSQL
-    sql: SELECT * from adventureworks2012.dimgeography
-  - dialect: Iris
-    sql: SELECT * from adventureworks2012.dimgeography
 
 columns:
   - name: city

@@ -201,14 +201,6 @@ columns:
         sql: CAST(year("reporting_year") AS BIGINT)
       - dialect: Postgresql
         sql: CAST(EXTRACT(year FROM reporting_year) AS BIGINT)
-      - dialect: Redshift
-        sql: CAST(EXTRACT(year FROM reporting_year) AS BIGINT)
-      - dialect: AzureSynapseAnalyticsSql
-        sql: YEAR(reporting_year)
-      - dialect: MSSQL
-        sql: YEAR(reporting_year)
-      - dialect: Iris
-        sql: YEAR(reporting_year)
   - name: week
     data_type: datetime
   - name: week_name
