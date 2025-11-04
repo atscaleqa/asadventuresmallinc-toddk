@@ -1,4 +1,4 @@
 object_type: model_settings
 overrides:
   ASAdventureSmall:
-    "aggregates.batch.max.failures": "3"
+    "aggregates.batch.max.failures": 3
