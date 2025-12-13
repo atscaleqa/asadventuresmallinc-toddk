@@ -283,7 +283,6 @@ perspectives:
   - unique_name: ResellerPerspective
 
     metrics:
-      - Canada2007-IOC
       - YTDSum-IOC
       - LagCanada-IOC
       - LagPlusConstant-IOC
