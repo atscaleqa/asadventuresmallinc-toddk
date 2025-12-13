@@ -1,7 +1,6 @@
-version: 1.3
+version: 1.4
 unique_name: AdventureWorksDW2012Multidimensional-mod.catalog
 object_type: catalog
 label: AdventureWorksDW2012Multidimensional-mod
 aggressive_agg_promotion: false
 build_speculative_aggs: false
-
