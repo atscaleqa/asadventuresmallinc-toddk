@@ -4,3 +4,4 @@ object_type: catalog
 label: AdventureWorksDW2012Multidimensional-mod
 aggressive_agg_promotion: false
 build_speculative_aggs: false
+
