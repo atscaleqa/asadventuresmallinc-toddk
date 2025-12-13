@@ -1,0 +1,7 @@
+object_type: global_settings
+overrides:
+    "xmla.cube.lastDataUpdate.enabled": true
+    "xmla.discover.properties.daxdialect": superdaxmd
+    "aggregates.configuration.maximum_concurrent_materializations": 5
+    "xmla.auth.token.enabled": "true"
+    "statistics.refresh.maxTimeout": "10 seconds"
