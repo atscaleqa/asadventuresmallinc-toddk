@@ -13,163 +13,34 @@ hierarchies:
         secondary_attributes:
           - unique_name: Address
             label: Address
+            contains_unique_names: false
             dataset: Customer.dataset
             folder: Location
+            is_unique_key: false
             key_columns:
               - addressline1
             name_column: addressline1
             sort_column: addressline1
           - unique_name: Birth Date
             label: Birth Date
+            contains_unique_names: false
             dataset: Customer.dataset
             is_hidden: true
+            is_unique_key: false
             key_columns:
               - birthdate
             name_column: birthdate
             sort_column: birthdate
           - unique_name: City2
             label: City2
-            description: Customer City attribute
+            contains_unique_names: false
             dataset: Dim Customer_dbo_DimGeography.dataset
             folder: Location
+            is_unique_key: false
             key_columns:
               - city
-              - stateprovincecode
             name_column: city
             sort_column: city
-          - unique_name: Commute Distance
-            label: Commute Distance
-            dataset: Customer.dataset
-            folder: Demographic
-            key_columns:
-              - commutedistance
-            name_column: commutedistance
-            sort_column: commutedistancesort
-          - unique_name: CommuteDistanceSort
-            label: Commute Distance Sort
-            dataset: Customer.dataset
-            is_hidden: true
-            key_columns:
-              - commutedistancesort
-            name_column: commutedistancesort
-            sort_column: commutedistancesort
-          - unique_name: Country2
-            label: Country2
-            description: Customer Country Name
-            dataset: Dim Customer_dbo_DimGeography.dataset
-            folder: Location
-            key_columns:
-              - englishcountryregionname
-            name_column: englishcountryregionname
-            sort_column: englishcountryregionname
-          - unique_name: Education
-            label: Education
-            dataset: Customer.dataset
-            folder: Demographic
-            key_columns:
-              - englisheducation
-            name_column: englisheducation
-            sort_column: englisheducation
-          - unique_name: Email Address
-            label: Customer Email Address
-            dataset: Customer.dataset
-            is_hidden: true
-            key_columns:
-              - emailaddress
-            name_column: emailaddress
-            sort_column: emailaddress
-          - unique_name: Gender
-            label: Gender
-            dataset: Customer.dataset
-            folder: Demographic
-            key_columns:
-              - gender
-            name_column: genderdesc
-            sort_column: genderdesc
-          - unique_name: Home Owner
-            label: Home Owner
-            dataset: Customer.dataset
-            folder: Demographic
-            key_columns:
-              - houseownerflag
-            name_column: houseownerdesc
-            sort_column: houseownerdesc
-          - unique_name: Marital Status
-            label: Marital Status
-            dataset: Customer.dataset
-            folder: Demographic
-            key_columns:
-              - maritalstatus
-            name_column: maritalstatusdesc
-            sort_column: maritalstatusdesc
-          - unique_name: Number of Cars Owned
-            label: Number of Cars Owned
-            dataset: Customer.dataset
-            folder: Demographic
-            key_columns:
-              - numbercarsowned
-            name_column: numbercarsowned
-            sort_column: numbercarsowned
-          - unique_name: Number of Children At Home
-            label: Number of Children At Home
-            dataset: Customer.dataset
-            folder: Demographic
-            key_columns:
-              - numberchildrenathome
-            name_column: numberchildrenathome
-            sort_column: numberchildrenathome
-          - unique_name: Occupation
-            label: Occupation
-            dataset: Customer.dataset
-            folder: Demographic
-            key_columns:
-              - englishoccupation
-            name_column: englishoccupation
-            sort_column: englishoccupation
-          - unique_name: Phone
-            label: Customer Phone
-            dataset: Customer.dataset
-            is_hidden: true
-            key_columns:
-              - phone
-            name_column: phone
-            sort_column: phone
-          - unique_name: Postal Code 2
-            label: Postal Code 2
-            description: Customer's Postal Code
-            dataset: Dim Customer_dbo_DimGeography.dataset
-            folder: Location
-            key_columns:
-              - postalcode
-              - city
-              - stateprovincecode
-            name_column: postalcode
-            sort_column: postalcode
-          - unique_name: State-Province2
-            label: State-Province2
-            dataset: Dim Customer_dbo_DimGeography.dataset
-            folder: Location
-            key_columns:
-              - stateprovincecode
-              - countryregioncode
-            name_column: stateprovincename
-            sort_column: stateprovincename
-          - unique_name: Total Children
-            label: Total Children
-            dataset: Customer.dataset
-            folder: Demographic
-            key_columns:
-              - totalchildren
-            name_column: totalchildren
-            sort_column: totalchildren
-          - unique_name: Yearly Income
-            label: Yearly Income
-            dataset: Customer.dataset
-            folder: Demographic
-            key_columns:
-              - yearlyincome
-            name_column: yearlyincome
-            sort_column: yearlyincome
 level_attributes:
   - unique_name: Customer City
     label: Customer City
