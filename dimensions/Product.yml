@@ -1,345 +1,81 @@
 unique_name: Product
 object_type: dimension
 label: Product
-type: standard
-
 hierarchies:
-
   - unique_name: Product Categories
     label: Product Categories
-
     levels:
-
       - unique_name: Category
-
       - unique_name: Subcategory
-
       - unique_name: Product
 
-        secondary_attributes:
-
-          - unique_name: Category2
-            label: Category2
-            associated_hierarchy: Product Categories
-            dataset: Product Category.dataset
-            key_columns:
-              - productcategorykey
-            name_column: englishproductcategoryname
-            sort_column: englishproductcategoryname
-
-          - unique_name: Class
-            label: Class
-            folder: Stocking
-            custom_empty_member:
-              name: "Not Applicable"
-              key:
-                - "NA"
-              sort_name: "Not Applicable"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "classNoNull"
-            name_column: "classdesc"
-            sort_column: "class"
-
-          - unique_name: "Color"
-            label: "Color"
-            folder: "Stocking"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "color"
-            name_column: "color"
-            sort_column: "color"
-
-          - unique_name: "Days to Manufacture"
-            label: "Days to Manufacture"
-            folder: "Stocking"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "daystomanufacture"
-            name_column: "daystomanufacture"
-            sort_column: "daystomanufacture"
-
-          - unique_name: "Dealer Price"
-            label: "Dealer Price"
-            folder: "Financial"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "dealerprice"
-            name_column: "dealerprice"
-            sort_column: "dealerprice"
-
-          - unique_name: "End Date"
-            label: "End Date"
-            folder: "History"
-            custom_empty_member:
-              name: "Active"
-              key:
-                - "1970-01-01 00:00:00"
-              sort_name: "1970-01-01 00:00:00"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "enddateNoNull"
-            name_column: "simpleenddate"
-            sort_column: "enddateNoNull"
-
-          - unique_name: "Large Photo"
-            label: "Large Photo"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "productkey"
-            name_column: "productkey"
-            sort_column: "productkey"
-
-          - unique_name: "List Price"
-            label: "List Price"
-            folder: "Financial"
-            custom_empty_member:
-              name: "0"
-              key:
-                - "0"
-              sort_name: "0"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "listPriceNoNull"
-            name_column: "listPriceNoNull"
-            sort_column: "listPriceNoNull"
-
-          - unique_name: "Model Name"
-            label: "Model Name"
-            custom_empty_member:
-              name: "Assembly Components"
-              key:
-                - "Assembly Components"
-              sort_name: "Assembly Components"
-            associated_hierarchy: "Product Model Lines"
-            dataset: "Product.dataset"
-            key_columns:
-              - "modelnameassembly"
-            name_column: "modelnameassembly"
-            sort_column: "modelname"
-
-          - unique_name: "Product Line2"
-            label: "Product Line2"
-            associated_hierarchy: "Product Model Lines"
-            dataset: "Product.dataset"
-            key_columns:
-              - "productline"
-            name_column: "productlinename"
-            sort_column: "productlinename"
-
-          - unique_name: "Product2"
-            label: "Product2"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "productkey"
-            name_column: "englishproductname"
-            sort_column: "englishproductname"
-
-          - unique_name: "Reorder Point"
-            label: "Reorder Point"
-            folder: "Stocking"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "reorderpoint"
-            name_column: "reorderpoint"
-            sort_column: "reorderpoint"
-
-          - unique_name: "Safety Stock Level2"
-            label: "Safety Stock Level2"
-            folder: "Stocking"
-            associated_hierarchy: "Stock Level"
-            dataset: "Product.dataset"
-            key_columns:
-              - "safetystocklevel"
-            name_column: "safetystocklevel"
-            sort_column: "safetystocklevel"
-
-          - unique_name: "Size Range"
-            label: "Size Range"
-            folder: "Stocking"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "sizerange"
-            name_column: "sizerange"
-            sort_column: "sizerange"
-
-          - unique_name: "Size"
-            label: "Size"
-            folder: "Stocking"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "size"
-            name_column: "size"
-            sort_column: "size"
-
-          - unique_name: "Standard Cost"
-            label: "Standard Cost"
-            folder: "Financial"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "standardcost"
-            name_column: "standardcost"
-            sort_column: "standardcost"
-
-          - unique_name: "Start Date"
-            label: "Start Date"
-            folder: "History"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "startdate"
-            name_column: "simplestartdate"
-            sort_column: "startdate"
-
-          - unique_name: "Status2"
-            label: "Status2"
-            folder: "History"
-            custom_empty_member:
-              name: "Historical"
-              key:
-                - "NA"
-              sort_name: "Historical"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "statusNoNull"
-            name_column: "statusdesc"
-            sort_column: "statusdesc"
-
-          - unique_name: "Style"
-            label: "Style"
-            custom_empty_member:
-              name: "Not Applicable"
-              key:
-                - "NA"
-              sort_name: "Not Applicable"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "styleNoNull"
-            name_column: "styledesc"
-            sort_column: "styledesc"
-
-          - unique_name: "Subcategory2"
-            label: "Subcategory2"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product Subcategory.dataset"
-            key_columns:
-              - "productsubcategorykey"
-            name_column: "englishproductsubcategoryname"
-            sort_column: "englishproductsubcategoryname"
-
-          - unique_name: "Weight"
-            label: "Weight"
-            folder: "Stocking"
-            custom_empty_member:
-              name: "0"
-              key:
-                - "0"
-              sort_name: "0"
-            associated_hierarchy: "Product Categories"
-            dataset: "Product.dataset"
-            key_columns:
-              - "weightNoNull"
-            name_column: "weightNoNull"
-            sort_column: "weightNoNull"
-
-  - unique_name: "Product Model Lines"
-    label: "Product Model Lines"
-
+  - unique_name: Product Model Lines
+    label: Product Model Lines
     levels:
-
-      - unique_name: "Product Line"
-
-      - unique_name: "Model"
-
-      - unique_name: "Product"
-
-  - unique_name: "Stock Level"
-    label: "Stock Level"
-    folder: "Stocking"
-
+      - unique_name: Product Line
+      - unique_name: Model
+      - unique_name: Product
+  - unique_name: Stock Level
+    label: Stock Level
+    folder: Stocking
     levels:
-
-      - unique_name: "Safety Stock Level"
-
-      - unique_name: "Product"
-
+      - unique_name: Safety Stock Level
+      - unique_name: Product
 level_attributes:
-
-  - unique_name: "Category"
-    label: "Category"
-    dataset: "Product Category.dataset"
+  - unique_name: Category
+    label: Category
+    dataset: Product Category.dataset
     key_columns:
-      - "productcategorykey"
-    name_column: "englishproductcategoryname"
-
-  - unique_name: "Model"
-    label: "Model"
+      - productcategorykey
+    name_column: englishproductcategoryname
+  - unique_name: Model
+    label: Model
     custom_empty_member:
-      name: "Assembly Components"
+      name: Assembly Components
       key:
-        - "Assembly Components"
-    dataset: "Product.dataset"
+        - Assembly Components
+    dataset: Product.dataset
     key_columns:
-      - "modelnameassembly"
-    name_column: "modelnameassembly"
-
-  - unique_name: "Product Line"
-    label: "Product Line"
-    dataset: "Product.dataset"
+      - modelnameassembly
+    name_column: modelnameassembly
+  - unique_name: Product Line
+    label: Product Line
+    dataset: Product.dataset
     key_columns:
-      - "productline"
-    name_column: "productlinename"
-
-  - unique_name: "Product"
-    label: "Product"
-    dataset: "Product.dataset"
+      - productline
+    name_column: productlinename
+  - unique_name: Product
+    label: Product
+    dataset: Product.dataset
     key_columns:
-      - "productkey"
-    name_column: "englishproductname"
-
-  - unique_name: "Safety Stock Level"
-    label: "Safety Stock Level"
-    folder: "Stocking"
-    dataset: "Product.dataset"
+      - productkey
+    name_column: englishproductname
+  - unique_name: Safety Stock Level
+    label: Safety Stock Level
+    dataset: Product.dataset
+    folder: Stocking
     key_columns:
-      - "safetystocklevel"
-    name_column: "safetystocklevel"
-
-  - unique_name: "Subcategory"
-    label: "Subcategory"
-    dataset: "Product Subcategory.dataset"
+      - safetystocklevel
+    name_column: safetystocklevel
+  - unique_name: Subcategory
+    label: Subcategory
+    dataset: Product Subcategory.dataset
     key_columns:
-      - "productsubcategorykey"
-    name_column: "englishproductsubcategoryname"
-
+      - productsubcategorykey
+    name_column: englishproductsubcategoryname
 relationships:
-
   - from:
-      dataset: "Product Subcategory.dataset"
+      dataset: Product Subcategory.dataset
       join_columns:
-        - "productcategorykey"
+        - productcategorykey
     to:
-      level: "Category"
-    type: "snowflake"
-
+      level: Category
+    type: snowflake
   - from:
-      dataset: "Product.dataset"
+      dataset: Product.dataset
       join_columns:
-        - "productsubcategorykey"
+        - productsubcategorykey
     to:
-      level: "Subcategory"
-    type: "snowflake"
+      level: Subcategory
+    type: snowflake
+type: standard
