@@ -8,7 +8,6 @@ hierarchies:
       - unique_name: Category
       - unique_name: Subcategory
       - unique_name: Product
-
   - unique_name: Product Model Lines
     label: Product Model Lines
     levels:

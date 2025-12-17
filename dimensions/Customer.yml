@@ -31,16 +31,16 @@ hierarchies:
               - birthdate
             name_column: birthdate
             sort_column: birthdate
-          - unique_name: City2
-            label: City2
+          - unique_name: Commute Distance
+            label: Commute Distance
             contains_unique_names: false
-            dataset: Dim Customer_dbo_DimGeography.dataset
-            folder: Location
+            dataset: Customer.dataset
+            folder: Demographic
             is_unique_key: false
             key_columns:
-              - city
-            name_column: city
-            sort_column: city
+              - commutedistance
+            name_column: commutedistance
+            sort_column: commutedistancesort
 level_attributes:
   - unique_name: Customer City
     label: Customer City
