@@ -1,4 +1,4 @@
 object_type: model_settings
 overrides:
-  ASAdventureSmall:
+  "ASAdventureSmall":
     "aggregates.create.demandDefined.enabled": true
