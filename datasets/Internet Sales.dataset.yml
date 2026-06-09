@@ -73,7 +73,4 @@ columns:
   - name: UNIX_TIMESTAMP
     data_type: decimal(38,0)
 connection_id: con1.connection
-incremental:
-  column: UNIX_TIMESTAMP
-  grace_period: '7200'
 table: factinternetsalesinc
