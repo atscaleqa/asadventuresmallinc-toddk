@@ -1,0 +1,264 @@
+unique_name: ASAdventureSmall-2
+object_type: model
+label: ASAdventureSmall
+description: >-
+  A smaller version of Adventure Works designed that has a corresponding project
+  in Microsoft Analysis Services.
+dimensions:
+  - Internet Sales Order Details
+include_default_drillthrough: true
+metrics:
+  - unique_name: Balance
+    folder: Finance
+  - unique_name: Internet Order Count
+    folder: InternetSales
+  - unique_name: Internet Sales Amount Local
+    folder: InternetSales
+  - unique_name: Internet Sales Reason Count
+  - unique_name: Order Quantity Long
+    folder: InternetSales
+  - unique_name: Reseller Order Count
+    folder: ResellerSales
+  - unique_name: Reseller Order Quantity Long
+    folder: ResellerSales
+  - unique_name: Reseller Sales Amount Local
+    folder: ResellerSales
+  - unique_name: Sales Amount Quota
+    folder: Quotas
+  - unique_name: Unit Price Discount Percent
+  - unique_name: Accessories-IOC
+    folder: Tuple
+  - unique_name: Calc-LagPlusIOC
+    folder: TimeRelative
+  - unique_name: Calc-LagPlusLag2-IOC
+    folder: TimeRelative
+  - unique_name: CalcAvgSA
+    folder: Tuple
+  - unique_name: Canada-IOC
+    folder: TimeRelative
+  - unique_name: Canada2007-IOC
+    folder: Tuple
+  - unique_name: Curr-IOC
+    folder: TimeRelative
+  - unique_name: France-Bike-Sales
+    folder: Tuple
+  - unique_name: France-IOC
+    folder: TimeRelative
+  - unique_name: France-Sales
+    folder: Tuple
+  - unique_name: Helmets-IOC
+    folder: Tuple
+  - unique_name: Lag-IOC
+    folder: TimeRelative
+  - unique_name: Lag2-IOC
+    folder: TimeRelative
+  - unique_name: Lag3-IOC
+    folder: TimeRelative
+  - unique_name: LagCanada-IOC
+    folder: TimeRelative
+  - unique_name: LagPlusConstant-IOC
+    folder: TimeRelative
+  - unique_name: LagProduct-IOC
+    folder: TimeRelative
+  - unique_name: LagTimesConstant-IOC
+    folder: TimeRelative
+  - unique_name: LagTimesIOC
+    folder: TimeRelative
+  - unique_name: Lead-IOC
+    folder: TimeRelative
+  - unique_name: M-Bike-Same-Hier-Sales
+    folder: Tuple
+  - unique_name: Mountain-Bike-IOC
+    folder: Tuple
+  - unique_name: Mountain-Bike-Sales
+    folder: Tuple
+  - unique_name: P2D_RNG_SM_Sum-IOC
+    folder: TimeRelative
+  - unique_name: P2DSum-IOC
+    folder: TimeRelative
+  - unique_name: PP_RNG_SM_Sum-IOC
+    folder: TimeRelative
+  - unique_name: PP_StandardMonth-IOC
+    folder: TimeRelative
+  - unique_name: PrevMonth-IOC
+    folder: Tuple
+  - unique_name: QTD-ISA
+  - unique_name: RangeLagSum-IOC
+    folder: TimeRelative
+  - unique_name: RangeSMSum-IOC
+    folder: TimeRelative
+  - unique_name: RNG_SM_Sum-IOC
+    folder: TimeRelative
+  - unique_name: Rolling-IOC
+    folder: TimeRelative
+  - unique_name: RollingWithPrev-IOC
+    folder: TimeRelative
+  - unique_name: Sales Amount-Order Retail445-30PrdMvAvg
+    folder: TimeRelative
+  - unique_name: Sales Amount-Order Retail445-30PrdMvAvgPrevYear
+    folder: TimeRelative
+  - unique_name: Sales Amount-Order Retail445-30PrdMvAvgPrevYearGrowthPct
+    folder: TimeRelative
+  - unique_name: SMLag-IOC
+    folder: TimeRelative
+  - unique_name: SportHelmets-IOC
+    folder: Tuple
+  - unique_name: Stdev-IOC
+    folder: TimeRelative
+  - unique_name: Year2008-IOC
+    folder: TimeRelative
+  - unique_name: YTDSum-IOC
+    folder: TimeRelative
+perspectives:
+  - unique_name: ResellerPerspective copy (1)
+    dimensions:
+      - name: Customer
+      - name: Internet Sales Reason
+      - name: AccountBalance
+      - name: Internet Sales Order Details
+      - name: Sales Reason
+    metrics:
+      - Canada2007-IOC
+      - YTDSum-IOC
+      - LagCanada-IOC
+      - LagPlusConstant-IOC
+      - PrevMonth-IOC
+      - Mountain-Bike-Sales
+      - Lag3-IOC
+      - RollingWithPrev-IOC
+      - CalcAvgSA
+      - RangeLagSum-IOC
+      - Helmets-IOC
+      - Accessories-IOC
+      - Curr-IOC
+      - Canada-IOC
+      - France-Bike-Sales
+      - Rolling-IOC
+      - France-Sales
+      - LagProduct-IOC
+      - Lag-IOC
+      - SportHelmets-IOC
+      - Year2008-IOC
+      - RNG_SM_Sum-IOC
+      - Lead-IOC
+      - P2DSum-IOC
+      - Calc-LagPlusLag2-IOC
+      - Lag2-IOC
+      - P2D_RNG_SM_Sum-IOC
+      - RangeSMSum-IOC
+      - France-IOC
+      - Stdev-IOC
+      - PP_RNG_SM_Sum-IOC
+      - Mountain-Bike-IOC
+      - Calc-LagPlusIOC
+      - SMLag-IOC
+      - LagTimesIOC
+      - M-Bike-Same-Hier-Sales
+      - Order Quantity Long
+      - Unit Price Discount Percent
+      - Internet Order Count
+      - Internet Sales Reason Count
+      - Balance
+      - Internet Sales Amount Local
+relationships:
+  - unique_name: Internet_Sales.dataset_Customer
+    from:
+      dataset: Internet Sales.dataset
+      join_columns:
+        - customerkey
+    to:
+      dimension: Customer
+      level: Customer
+  - unique_name: Internet_Sales.dataset_Internet_Sales_Reason
+    from:
+      dataset: Internet Sales.dataset
+      join_columns:
+        - salesordernumber
+        - salesorderlinenumber
+    to:
+      dimension: Internet Sales Reason
+      level: SalesOrderAndLineToReason
+  - unique_name: Internet_Sales.dataset_DateCustom
+    from:
+      dataset: Internet Sales.dataset
+      join_columns:
+        - orderdatekey
+    to:
+      dimension: DateCustom
+      level: Date
+  - unique_name: Internet_Sales.dataset_Product
+    from:
+      dataset: Internet Sales.dataset
+      join_columns:
+        - productkey
+    to:
+      dimension: Product
+      level: Product
+  - unique_name: Sales_Quota_Facts.dataset_DateCustom
+    from:
+      dataset: Sales Quota Facts.dataset
+      join_columns:
+        - calendaryear
+        - calendarquarter
+    to:
+      dimension: DateCustom
+      level: Reporting Quarter
+  - unique_name: Reseller_Sales.dataset_Reseller
+    from:
+      dataset: Reseller Sales.dataset
+      join_columns:
+        - resellerkey
+    to:
+      dimension: Reseller
+      level: Reseller
+  - unique_name: Reseller_Sales.dataset_DateCustom
+    from:
+      dataset: Reseller Sales.dataset
+      join_columns:
+        - orderdatekey
+    to:
+      dimension: DateCustom
+      level: Date
+  - unique_name: Reseller_Sales.dataset_DateCustom_Ship.
+    from:
+      dataset: Reseller Sales.dataset
+      join_columns:
+        - shipdatekey
+    role_play: Ship.{0}
+    to:
+      dimension: DateCustom
+      level: Date
+  - unique_name: Reseller_Sales.dataset_DateCustom_Due.
+    from:
+      dataset: Reseller Sales.dataset
+      join_columns:
+        - duedatekey
+    role_play: Due.{0}
+    to:
+      dimension: DateCustom
+      level: Date
+  - unique_name: Reseller_Sales.dataset_Product
+    from:
+      dataset: Reseller Sales.dataset
+      join_columns:
+        - productkey
+    to:
+      dimension: Product
+      level: Product
+  - unique_name: Finance_Facts.dataset_AccountBalance
+    from:
+      dataset: Finance Facts.dataset
+      join_columns:
+        - accountkey
+    to:
+      dimension: AccountBalance
+      level: AccountKey
+  - unique_name: Finance_Facts.dataset_DateCustom
+    from:
+      dataset: Finance Facts.dataset
+      join_columns:
+        - datekey
+    to:
+      dimension: DateCustom
+      level: Date
+visible: true
