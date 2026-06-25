@@ -29,7 +29,7 @@ columns:
   - name: productkey
     data_type: decimal(38,0)
   - name: productstandardcost
-    data_type: double
+    data_type: string
   - name: promotionkey
     data_type: decimal(38,0)
   - name: revisionnumber
